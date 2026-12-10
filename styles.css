@@ -145,6 +145,24 @@ a{color:inherit;text-decoration:none}
 .proof h3{font-family:var(--slab);font-weight:400;text-transform:uppercase;font-size:1.1rem;color:var(--navy);line-height:1.15}
 .proof p{font-size:.93rem;color:var(--muted)}
 .proof .tag{align-self:flex-start}
+button.proof{font:inherit;text-align:left;border:0;cursor:pointer;width:100%}
+.proof__logos{display:grid;grid-template-columns:repeat(2,1fr);align-items:center;gap:12px 34px;aspect-ratio:16/10;padding:18px 36px;border-radius:12px;background:var(--smoke);margin-bottom:6px}
+.proof__logos img{width:100%;max-height:44px;object-fit:contain}
+.proof__more{margin-top:auto;padding-top:6px;font-weight:700;font-size:.9rem;color:var(--sea)}
+.proof:hover .proof__more{text-decoration:underline}
+.ejs{width:min(1040px,94vw);max-height:88vh;margin:auto;padding:26px 26px 18px;border:0;border-radius:var(--r);background:#fff;color:var(--ink);overflow:auto}
+.ejs::backdrop{background:rgba(6,16,30,.72)}
+.ejs__head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.ejs__head h3{font-family:var(--slab);font-weight:400;text-transform:uppercase;font-size:1.35rem;color:var(--navy);margin-top:10px;line-height:1.15}
+.ejs__x{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--smoke);font-size:1.6rem;line-height:1;cursor:pointer;color:var(--navy)}
+.ejs__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ej{display:flex;flex-direction:column;gap:3px;color:var(--ink);text-decoration:none}
+.ej img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin-bottom:6px;transition:transform .25s}
+.ej:hover img{transform:scale(1.03)}
+.ej b{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sea)}
+.ej span{font-size:.86rem;line-height:1.3;color:var(--muted)}
+.ejs__foot{margin-top:16px;font-size:.8rem;color:var(--muted)}
+@media(max-width:760px){.ejs__grid{grid-template-columns:repeat(2,1fr);gap:12px}.ejs{padding:20px 16px 14px}}
 .proof--big{grid-column:1/-1;flex-direction:row;gap:30px;padding:16px;background:var(--grad);color:#fff}
 .proof--big>img{width:42%;aspect-ratio:4/3;margin:0}
 .proof--big .proof__txt{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:10px 20px 10px 0}
