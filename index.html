@@ -310,9 +310,31 @@
       <p class="eyebrow eyebrow--blue">Servicio exclusivo</p>
       <h2 class="h2">Incentivo <span class="g">tributario</span></h2>
       <p>Las empresas que invierten en deportistas y proyectos calificados pueden deducir hasta un <b>150 % adicional</b> de ese gasto en su impuesto a la renta. Fuimos pioneros en el país y hoy lo ofrecemos como un servicio exclusivo, con un acompañamiento serio de principio a fin.</p>
-      <a href="#contacto" class="btn btn--blue">Calcula tu beneficio</a>
+      <a href="#calculadora" class="btn btn--blue">Calcula tu beneficio</a>
     </div>
     <div class="tax__big"><b>150%</b><span>de deducción adicional sobre la inversión en deporte</span></div>
+  </div>
+  <div class="wrap">
+    <div class="calc reveal" id="calculadora">
+      <div class="calc__in">
+        <p class="eyebrow eyebrow--blue">Calculadora</p>
+        <h3>¿Cuánto te cuesta en realidad patrocinar?</h3>
+        <label for="c-monto">Monto del patrocinio</label>
+        <div class="calc__money"><span>US$</span><input id="c-monto" type="text" inputmode="numeric" value="10.000" autocomplete="off"></div>
+        <input id="c-rango" type="range" min="1000" max="200000" step="1000" value="10000" aria-label="Monto del patrocinio">
+        <label for="c-tasa">Tarifa de impuesto a la renta de tu empresa</label>
+        <select id="c-tasa"><option value="25" selected>25 % · tarifa general</option><option value="28">28 %</option><option value="22">22 %</option></select>
+      </div>
+      <div class="calc__out" aria-live="polite">
+        <div class="calc__row"><span>Deducción adicional del 150 %</span><b id="r-ded">$15.000</b></div>
+        <div class="calc__row"><span>Ahorro en impuesto por el incentivo</span><b id="r-inc">$3.750</b></div>
+        <div class="calc__row"><span>Ahorro por la deducción normal del gasto</span><b id="r-nor">$2.500</b></div>
+        <div class="calc__row calc__row--tot"><span>Ahorro total en impuesto a la renta</span><b id="r-tot">$6.250</b></div>
+        <div class="calc__real"><span>Costo real del patrocinio</span><b id="r-real">$3.750</b><small id="r-pct">de cada $100 que inviertes, recuperas $62,50 en impuestos</small></div>
+        <a href="#contacto" class="btn btn--green">Quiero aplicar al incentivo</a>
+      </div>
+      <p class="calc__note">Estimación referencial. Aplica a patrocinios de deportistas, programas y proyectos calificados por el Ministerio del Deporte, y está sujeta a los límites del reglamento y a la situación tributaria de tu empresa. Te acompañamos a confirmarlo con tu contador.</p>
+    </div>
   </div>
 </section>
 
@@ -413,6 +435,13 @@
   document.querySelectorAll('.nav__links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('nav--open')));
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).showModal()));
   document.querySelectorAll('dialog.ejs').forEach(d=>{d.querySelector('.ejs__x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+  (()=>{const m=document.getElementById('c-monto'),r=document.getElementById('c-rango'),t=document.getElementById('c-tasa');if(!m)return;
+  const f=n=>'$'+Math.round(n).toLocaleString('es-EC'),$=id=>document.getElementById(id);
+  const calc=v=>{const k=t.value/100,inc=v*1.5*k,nor=v*k,tot=inc+nor;$('r-ded').textContent=f(v*1.5);$('r-inc').textContent=f(inc);$('r-nor').textContent=f(nor);$('r-tot').textContent=f(tot);$('r-real').textContent=f(v-tot);$('r-pct').textContent='de cada $100 que inviertes, recuperas $'+(250*k).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2})+' en impuestos'};
+  const val=()=>parseInt(m.value.replace(/\D/g,''))||0;
+  m.addEventListener('input',()=>{const v=val();m.value=v?v.toLocaleString('es-EC'):'';r.value=Math.min(Math.max(v,1000),200000);calc(v)});
+  r.addEventListener('input',()=>{const v=+r.value;m.value=v.toLocaleString('es-EC');calc(v)});
+  t.addEventListener('change',()=>calc(val()));calc(val())})();
 </script>
 </body>
 </html>
